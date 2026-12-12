@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #10141c; color: #e8e4d8; font-family: "DejaVu Sans Mono", Consolas, monospace;
+         display: flex; justify-content: center; padding: 6px; }
+  #wrap { width: 1256px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 4px 8px; }
+  h1 { font-size: 24px; letter-spacing: 2px; color: #ffd97a; }
+  h1 .sub { font-size: 15px; color: #9fb4c8; letter-spacing: 0; }
+  #seedline { font-size: 16px; color: #9fb4c8; }
+  #seedline b { color: #ffd97a; }
+  #cols { display: flex; gap: 12px; }
+  #mapbox { background: #171d29; border: 2px solid #3a4a63; border-radius: 8px; padding: 8px 10px; }
+  #map { font-size: 19px; line-height: 21px; letter-spacing: 2.5px; white-space: pre; font-weight: bold; }
+  #panel { flex: 1; background: #171d29; border: 2px solid #3a4a63; border-radius: 8px;
+           padding: 8px 14px; font-size: 14.5px; line-height: 1.42; }
+  #panel h2 { font-size: 13px; color: #8fd0ff; letter-spacing: 2px; margin: 7px 0 1px; }
+  #panel h2:first-child { margin-top: 0; }
+  .quest { color: #ffd97a; font-weight: bold; font-size: 16px; }
+  .clue { color: #a8e6a1; }
+  .return { color: #ff9d6b; font-weight: bold; }
+  .gear-on { color: #a8e6a1; } .gear-off { color: #77879c; }
+  .regions { font-size: 13.5px; line-height: 1.55; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 8px; }
+  .regions .here { background: #ffd97a; color: #10141c; font-weight: bold; padding: 0 4px; border-radius: 3px; }
+  .regions .seen { color: #cfe3f5; } .regions .unseen { color: #5d6d84; }
+  .bar { display: inline-block; vertical-align: middle; width: 150px; height: 13px;
+         background: #2a3448; border: 1px solid #4a5a75; border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #e05252; }
+  .bar.st i { background: #58b368; }
+  #encounter { margin-top: 10px; border: 3px solid #ff9d6b; border-radius: 8px; background: #2a1d16;
+               padding: 7px 14px; font-size: 16px; line-height: 1.45; display: none; }
+  #encounter .who { color: #ffb37a; font-weight: bold; font-size: 18px; }
+  #encounter .intent { color: #ff7a7a; font-weight: bold; }
+  #encounter .choice b { color: #ffd97a; }
+  #log { margin-top: 10px; background: #121826; border: 2px solid #2c3a52; border-radius: 8px;
+         padding: 6px 14px; font-size: 15px; line-height: 1.4; min-height: 60px; color: #cfe3f5; }
+  #log .old { color: #77879c; }
+  footer { display: flex; justify-content: space-between; padding: 8px 4px 0; font-size: 14.5px; color: #9fb4c8; }
+  #end { display: none; background: #171d29; border: 3px solid #ffd97a; border-radius: 10px;
+         padding: 34px 48px; font-size: 20px; line-height: 1.65; }
+  #end h2 { font-size: 34px; color: #ffd97a; letter-spacing: 2px; margin-bottom: 12px; }
+  #end .big { font-size: 23px; color: #a8e6a1; font-weight: bold; }
+  #end .bad { color: #ff7a7a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS <span class="sub">— an ASCII roguelike of nine regions</span></h1>
+    <div id="seedline"></div>
+  </header>
+  <div id="cols">
+    <div id="mapbox"><div id="map"></div></div>
+    <div id="panel"></div>
+  </div>
+  <div id="end"></div>
+  <div id="encounter"></div>
+  <div id="log"></div>
+  <footer>
+    <span>Move: arrows / WASD &nbsp;·&nbsp; Wait: . &nbsp;·&nbsp; Act / speak clue: E &nbsp;·&nbsp; Fight choices: 1-4 &nbsp;·&nbsp; New seed: R</span>
+    <span>ASCII art &amp; code: original, made for this bounty. No external art.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
